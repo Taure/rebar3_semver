@@ -1,0 +1,12 @@
+{application, rebar3_semver, [
+    {description,
+        "Diff the public API of an Erlang project against its last release "
+        "and tell which semver bump it needs"},
+    {vsn, "git"},
+    {registered, []},
+    {applications, [kernel, stdlib, syntax_tools]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, [{"GitHub", "https://github.com/Taure/rebar3_semver"}]}
+]}.
