@@ -7,7 +7,9 @@ Levels are compared directly, at 0.x as at 1.x: a breaking change needs
 release workflow) does by default.
 """.
 
--export([parse/1, bump/2, latest/1, level/1, title/1, enough/2, format/1]).
+-export([
+    parse/1, dogfood/0, bump/2, latest/1, level/1, title/1, enough/2, format/1
+]).
 
 -export_type([version/0, level/0]).
 
@@ -91,3 +93,6 @@ format({Ma, Mi, Pa}) ->
     iolist_to_binary(
         lists:join(~".", [integer_to_binary(N) || N <- [Ma, Mi, Pa]])
     ).
+
+-spec dogfood() -> ok.
+dogfood() -> ok.
