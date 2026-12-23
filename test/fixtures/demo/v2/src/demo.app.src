@@ -1,0 +1,5 @@
+{application, demo, [
+    {description, "Demo"},
+    {vsn, "git"},
+    {applications, [kernel, stdlib]}
+]}.

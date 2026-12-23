@@ -1,0 +1,7 @@
+-module(lib_beh).
+-callback req(term()) -> ok.
+-callback opt() -> ok.
+-callback args(atom() | integer()) -> ok.
+-callback new_req() -> ok.
+-callback new_opt() -> ok.
+-optional_callbacks([new_opt/0]).
