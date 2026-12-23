@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: write
@@ -11,8 +12,10 @@ permissions:
 
 jobs:
   ci:
-    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.13.1
+    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.14.0
     with:
+      enable-semver-check: true
+      semver-plugin-ref: ${{ github.event.pull_request.head.sha }}
       enable-summary: true
       enable-elp-eqwalize: true
       enable-elp-lint: true
@@ -27,28 +30,9 @@ jobs:
       enable-ex-doc: true
       enable-dependency-submission: true
 
-  dogfood:
-    name: Self-check semver bump
-    if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: Taure/erlang-ci@v2.12.1
-        with:
-          otp-version: '29.2.1'
-      - name: Check the PR title against the API change
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          sed -i "s|{project_plugins, \[|{project_plugins, [{rebar3_semver, {git, \"https://github.com/${GITHUB_REPOSITORY}.git\", {ref, \"${HEAD_SHA}\"}}},|" rebar.config
-          rebar3 semver --title "$TITLE"
-
   release:
     needs: ci
     if: ${{ github.event_name == 'push' }}
-    uses: Taure/erlang-ci/.github/workflows/release.yml@v2.13.1
+    uses: Taure/erlang-ci/.github/workflows/release.yml@v2.14.0
     permissions:
       contents: write
