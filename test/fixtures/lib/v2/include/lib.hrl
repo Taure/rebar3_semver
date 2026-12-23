@@ -1,0 +1,8 @@
+-record(r, {a, b :: binary(), c}).
+-record(app, {x, y}).
+-record(ins, {x, z, y}).
+-record(reord, {y, x}).
+-record(new, {}).
+-define(M, 2).
+-define(F(X, Y), {X, Y}).
+-define(NEW, 1).

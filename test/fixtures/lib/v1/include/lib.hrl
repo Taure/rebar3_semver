@@ -1,0 +1,8 @@
+-record(r, {a, b :: integer(), c}).
+-record(gone, {x}).
+-record(app, {x}).
+-record(ins, {x, y}).
+-record(reord, {x, y}).
+-define(M, 1).
+-define(F(X), X).
+-define(GONE, 1).
