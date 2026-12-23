@@ -20,6 +20,7 @@ jobs:
       enable-sbom-scan: true
       enable-sbom: true
       enable-coverage: true
+      enable-ct: true
       otp-version: '29.2.1'
       enable-dialyzer: true
       enable-xref: true
