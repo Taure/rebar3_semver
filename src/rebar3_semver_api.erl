@@ -23,32 +23,51 @@ application's `include` directory contributes its records and macros.
     fa/0
 ]).
 
+-doc "An application to read: its name, `ebin` and `include` directories.".
 -type app() :: #{
     name := binary(),
     ebin := file:filename(),
     include := file:filename()
 }.
+-doc "A function, type or callback name with its arity.".
 -type fa() :: {atom(), arity()}.
+-doc "A spec as source text and as normalised clauses.".
 -type spec() :: #{text := binary(), clauses := [rebar3_semver_type:clause()]}.
+-doc "An exported function: its spec, or `none`, and whether it is deprecated.".
 -type func() :: #{spec := spec() | none, deprecated := boolean()}.
+-doc """
+An exported type: whether it is opaque, its normalised definition and its
+source text.
+""".
 -type typ() :: #{
     opaque := boolean(),
     def := rebar3_semver_type:t(),
     text := binary()
 }.
+-doc "A behaviour callback: whether it is optional, and its spec.".
 -type cb() :: #{optional := boolean(), spec := spec()}.
+-doc "The public API of one module, and the application it belongs to.".
 -type mod() :: #{
     app := binary(),
     functions := #{fa() => func()},
     types := #{fa() => typ()},
     callbacks := #{fa() => cb()}
 }.
+-doc """
+What a header contributes: its records, and its macros with their arity,
+`none` for a macro without arguments.
+""".
 -type header() :: #{
     app := binary(),
     records := #{atom() => [field()]},
     macros := [{atom(), arity() | none}]
 }.
+-doc "A record field and its type, `none` when untyped.".
 -type field() :: {atom(), rebar3_semver_type:t() | none}.
+-doc """
+The public API of a set of applications: its modules, and its headers keyed
+`App/include/File`.
+""".
 -type api() :: #{
     modules := #{module() => mod()},
     headers := #{binary() => header()}

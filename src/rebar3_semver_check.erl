@@ -8,12 +8,20 @@ the compiled working tree or another ref.
 
 -export_type([opts/0, result/0]).
 
+-doc """
+What to compare. `base` is a ref or `latest`, the highest `vX.Y.Z` tag.
+`head` is a ref or `current`, the applications in `current`.
+""".
 -type opts() :: #{
     dir := file:filename(),
     base := latest | string(),
     head := current | string(),
     current := [rebar3_semver_api:app()]
 }.
+-doc """
+The outcome of a comparison: the refs compared, the base version and the
+next one if the base is a version tag, the bump required and every change.
+""".
 -type result() :: #{
     base := binary(),
     head := binary(),

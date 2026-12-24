@@ -12,6 +12,7 @@ a remote type or a map with different fields, answers `unknown`.
 
 -export_type([t/0, clause/0, answer/0]).
 
+-doc "A type form with annotations stripped, as returned by `norm/1`.".
 -type t() ::
     {type, atom(), [t()] | any}
     | {user_type, atom(), [t()]}
@@ -21,7 +22,12 @@ a remote type or a map with different fields, answers `unknown`.
     | {var, atom()}
     | {op, atom(), [t()]}
     | {other, term()}.
+-doc """
+A spec clause as `{Arguments, Return}`, or `{other, Form}` when it cannot be
+normalised.
+""".
 -type clause() :: {[t()], t()} | {other, term()}.
+-doc "`unknown` when the syntax does not decide.".
 -type answer() :: true | false | unknown.
 -type bound() :: integer() | ninf | inf.
 

@@ -8,7 +8,13 @@ Compares two APIs and classifies every difference as `major`, `minor`,
 
 -export_type([level/0, change/0]).
 
+-doc "How much a change needs bumped. `review` means syntax cannot decide.".
 -type level() :: major | minor | patch | review.
+-doc """
+One difference: its level, what kind it is, what it applies to and a
+short description. `old` and `new` carry the spec or type text where
+there is one.
+""".
 -type change() :: #{
     level := level(),
     kind := atom(),
@@ -30,6 +36,11 @@ diff(#{modules := OldM, headers := OldH}, #{modules := NewM, headers := NewH}) -
 -doc """
 The bump a list of changes requires. `review` changes do not count, and a
 release with no API change is still a patch.
+
+```erlang
+1> rebar3_semver_diff:required([]).
+patch
+```
 """.
 -spec required([change()]) -> major | minor | patch.
 required(Changes) ->
